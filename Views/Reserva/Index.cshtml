@@ -1,0 +1,59 @@
+@model IEnumerable<AngelSosa_Tarea4.Models.ReservaModel>
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<div class="page-header">
+    <h1>Reservas</h1>
+    <p>Administra las reservas realizadas por los clientes y sus fechas de estadía.</p>
+</div>
+
+<div class="table-card">
+    <div class="table-actions">
+        <h2>Listado de reservas</h2>
+        <a asp-action="Create" class="btn-create">Crear nueva reserva</a>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Habitación</th>
+                <th>Fecha entrada</th>
+                <th>Fecha salida</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Cliente != null ? item.Cliente.Nombre : item.ClienteId.ToString())</td>
+                        <td>@(item.Habitacion != null ? item.Habitacion.Numero : item.HabitacionId.ToString())</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaEntrada)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaSalida)</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="Edit" asp-route-id="@item.ReservaId" class="btn btn-warning btn-sm">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.ReservaId" class="btn btn-info btn-sm">Detalles</a>
+                                <a asp-action="Delete" asp-route-id="@item.ReservaId" class="btn btn-danger btn-sm">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No hay reservas registradas.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

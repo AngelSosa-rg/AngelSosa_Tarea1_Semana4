@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="home-hero">
+    <div>
+        <h1>Sistema de Gestión Hotelera</h1>
+        <p>
+            Bienvenido al sistema principal para administrar clientes, habitaciones, reservas,
+            pagos y servicios adicionales del hotel.
+        </p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="card-icon">👤</div>
+        <h3>Clientes</h3>
+        <p>Registra y administra los datos principales de los clientes del hotel.</p>
+        <a asp-controller="Cliente" asp-action="Index" class="btn btn-primary">Ir a clientes</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">🛏️</div>
+        <h3>Habitaciones</h3>
+        <p>Gestiona habitaciones, tipos, precios por noche y estado de disponibilidad.</p>
+        <a asp-controller="Habitacion" asp-action="Index" class="btn btn-primary">Ir a habitaciones</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">📅</div>
+        <h3>Reservas</h3>
+        <p>Crea reservas relacionando clientes con habitaciones y fechas de estadía.</p>
+        <a asp-controller="Reserva" asp-action="Index" class="btn btn-primary">Ir a reservas</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">💳</div>
+        <h3>Pagos</h3>
+        <p>Registra los pagos realizados por los clientes asociados a una reserva.</p>
+        <a asp-controller="Pago" asp-action="Index" class="btn btn-primary">Ir a pagos</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">🧾</div>
+        <h3>Servicios</h3>
+        <p>Administra servicios adicionales como limpieza, alimentación o transporte.</p>
+        <a asp-controller="Servicio" asp-action="Index" class="btn btn-primary">Ir a servicios</a>
+    </div>
+
+</div>

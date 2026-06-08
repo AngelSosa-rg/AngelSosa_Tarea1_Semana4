@@ -1,0 +1,45 @@
+@model AngelSosa_Tarea4.Models.ServicioModel
+
+@{
+    ViewData["Title"] = "Detalles del servicio";
+}
+
+<h1>Detalles del servicio</h1>
+
+<div>
+    <h4>Información del servicio</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Reserva</dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ReservaId)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NombreServicio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NombreServicio)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Costo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Costo)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaServicio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FechaServicio)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.ServicioId" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

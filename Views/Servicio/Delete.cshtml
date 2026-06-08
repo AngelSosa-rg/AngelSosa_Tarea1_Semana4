@@ -1,0 +1,49 @@
+@model AngelSosa_Tarea4.Models.ServicioModel
+
+@{
+    ViewData["Title"] = "Eliminar servicio";
+}
+
+<h1>Eliminar servicio</h1>
+
+<h3>¿Estás seguro de que deseas eliminar este servicio?</h3>
+
+<div>
+    <h4>Datos del servicio</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Reserva</dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ReservaId)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NombreServicio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NombreServicio)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Costo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Costo)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaServicio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FechaServicio)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ServicioId" />
+
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+    </form>
+</div>

@@ -1,0 +1,47 @@
+@model AngelSosa_Tarea4.Models.PagoModel
+
+@{
+    ViewData["Title"] = "Detalles del pago";
+}
+
+<h1>Detalles del pago</h1>
+
+<div>
+    <h4>Información del pago</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">
+            Reserva
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ReservaId)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Monto)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Monto)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MetodoPago)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MetodoPago)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaPago)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FechaPago)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.PagoId" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

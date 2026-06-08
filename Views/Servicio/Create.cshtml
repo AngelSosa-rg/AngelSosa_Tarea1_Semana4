@@ -1,0 +1,53 @@
+@model AngelSosa_Tarea4.Models.ServicioModel
+
+@{
+    ViewData["Title"] = "Crear servicio";
+}
+
+<h1>Crear servicio</h1>
+
+<h4>Registro de servicio</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ReservaId" class="control-label">Reserva</label>
+                <select asp-for="ReservaId" class="form-control" asp-items="ViewBag.ReservaId">
+                    <option value="">Seleccione una reserva</option>
+                </select>
+                <span asp-validation-for="ReservaId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="NombreServicio" class="control-label"></label>
+                <input asp-for="NombreServicio" class="form-control" />
+                <span asp-validation-for="NombreServicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Costo" class="control-label"></label>
+                <input asp-for="Costo" class="form-control" />
+                <span asp-validation-for="Costo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaServicio" class="control-label"></label>
+                <input asp-for="FechaServicio" class="form-control" />
+                <span asp-validation-for="FechaServicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

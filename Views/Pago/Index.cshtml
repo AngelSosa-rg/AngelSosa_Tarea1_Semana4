@@ -1,0 +1,59 @@
+@model IEnumerable<AngelSosa_Tarea4.Models.PagoModel>
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<div class="page-header">
+    <h1>Pagos</h1>
+    <p>Registra y consulta los pagos asociados a las reservas del hotel.</p>
+</div>
+
+<div class="table-card">
+    <div class="table-actions">
+        <h2>Listado de pagos</h2>
+        <a asp-action="Create" class="btn-create">Crear nuevo pago</a>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Reserva</th>
+                <th>Monto</th>
+                <th>Método de pago</th>
+                <th>Fecha de pago</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.ReservaId)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Monto)</td>
+                        <td>@Html.DisplayFor(modelItem => item.MetodoPago)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaPago)</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="Edit" asp-route-id="@item.PagoId" class="btn btn-warning btn-sm">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.PagoId" class="btn btn-info btn-sm">Detalles</a>
+                                <a asp-action="Delete" asp-route-id="@item.PagoId" class="btn btn-danger btn-sm">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No hay pagos registrados.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
